@@ -1,0 +1,39 @@
+# OWASP Dependency-Check scans the project's third-party libraries for publicly known security vulnerabilities (CVEs).
+# It generates an HTML report to help identify dependencies that may need updating or fixing.
+name: OWASP Dependency Checker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: Audit third-party dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      # Retrieve the source code for security analysis.
+      - name: Get repository source
+        uses: actions/checkout@v4
+
+      # Identify known vulnerabilities in application dependencies.
+      - name: Scan dependencies with OWASP
+        uses: dependency-check/Dependency-Check_Action@main
+        with:
+          project: 'Blood Pressure Category Calculator'
+          path: '.'
+          format: 'HTML'
+          out: 'security-reports'
+          args: >
+            --failOnCVSS 8
+
+      # Keep the generated security report available in GitHub Actions.
+      - name: Save security scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Blood-Pressure-Dependency-Report
+          path: security-reports/
+          if-no-files-found: warn
