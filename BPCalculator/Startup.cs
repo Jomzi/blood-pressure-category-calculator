@@ -37,6 +37,14 @@ namespace BPCalculator
                 app.UseExceptionHandler("/Error");
             }
 
+            // Add a Content Security Policy header to protect against unsafe content.
+            app.Use(async (context, next) =>
+            {
+                context.Response.Headers["Content-Security-Policy"] =
+                    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';";
+                await next();
+            });
+
             app.UseStaticFiles();
 
             app.UseRouting();
