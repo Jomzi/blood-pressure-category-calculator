@@ -50,8 +50,9 @@ jobs:
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.host.url="https://sonarcloud.io"
 
+      # Restore NuGet packages and check them for known security vulnerabilities.
       - name: Restore dependencies
-        run: dotnet restore BPCalculator.sln
+        run: dotnet restore BPCalculator.sln -p:NuGetAudit=true -p:NuGetAuditLevel=moderate
 
       - name: Build application
         run: dotnet build BPCalculator.sln --configuration Release --no-restore  --no-incremental
