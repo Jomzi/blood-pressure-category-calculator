@@ -48,6 +48,7 @@ namespace BPCalculator
                     "font-src 'self'; " +
                     "object-src 'none'; " +
                     "base-uri 'self'; " +
+                    "form-action 'self'; " +
                     "frame-ancestors 'none';";
 
                 // Prevent other websites from embedding the calculator in a frame.
