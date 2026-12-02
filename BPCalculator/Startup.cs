@@ -37,11 +37,22 @@ namespace BPCalculator
                 app.UseExceptionHandler("/Error");
             }
 
-            // Add a Content Security Policy header to protect against unsafe content.
+            // Add security headers to protect the application.
             app.Use(async (context, next) =>
             {
                 context.Response.Headers["Content-Security-Policy"] =
-                    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';";
+                    "default-src 'self'; " +
+                    "script-src 'self' 'unsafe-inline'; " +
+                    "style-src 'self' 'unsafe-inline'; " +
+                    "img-src 'self' data:; " +
+                    "font-src 'self'; " +
+                    "object-src 'none'; " +
+                    "base-uri 'self'; " +
+                    "frame-ancestors 'none';";
+
+                // Prevent other websites from embedding the calculator in a frame.
+                context.Response.Headers["X-Frame-Options"] = "DENY";
+
                 await next();
             });
 
