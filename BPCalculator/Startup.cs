@@ -35,13 +35,14 @@ namespace BPCalculator
             else
             {
                 app.UseExceptionHandler("/Error");
+                app.UseHsts();
             }
 
             // Add security headers to protect the application.
             app.Use(async (context, next) =>
             {
                 context.Response.Headers["Content-Security-Policy"] =
-                    "default-src 'self'; " +                    
+                    "default-src 'self'; " +
                     "script-src 'self'; " +
                     "style-src 'self'; " +
                     "img-src 'self' data:; " +
@@ -50,6 +51,9 @@ namespace BPCalculator
                     "base-uri 'self'; " +
                     "form-action 'self'; " +
                     "frame-ancestors 'none';";
+
+                // NEW: Prevent browsers from guessing file content types.
+                context.Response.Headers["X-Content-Type-Options"] = "nosniff";
 
                 // Prevent other websites from embedding the calculator in a frame.
                 context.Response.Headers["X-Frame-Options"] = "DENY";
