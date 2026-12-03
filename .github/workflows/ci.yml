@@ -92,6 +92,7 @@ jobs:
 
       # Publish the Blood Pressure Calculator application
       # This creates the files needed to deploy the application to Azure
+      # Publish the Blood Pressure Calculator application
       - name: Publish application
         run: dotnet publish BPCalculator/BPCalculator.csproj --configuration Release --output ${{ env.AZURE_WEBAPP_PACKAGE_PATH }} --no-build
 
@@ -100,16 +101,9 @@ jobs:
         if: github.event_name == 'push'
         uses: azure/webapps-deploy@v2
         with:
-          # Identifies the Azure Web App.
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
-
-          # Specifies the staging deployment slot.
           slot-name: staging
-
-          # Uses the staging publishing profile stored in GitHub Secrets.
           publish-profile: ${{ secrets.AZURE_WEBAPP_STAGING_PUBLISH_PROFILE }}
-
-          # Specifies the published application files.
           package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
       
       # Check that the staging website is responding successfully.
