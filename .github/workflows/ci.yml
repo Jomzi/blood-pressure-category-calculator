@@ -103,7 +103,7 @@ jobs:
       - name: Run Playwright E2E tests
         working-directory: E2ETests
         env:
-          BASE_URL: https://${{ env.AZURE_WEBAPP_NAME }}-staging.azurewebsites.net
+          BASE_URL: https://bp-calculator-jomzi-staging-e2hwh7g0gsb6g8dg.italynorth-01.azurewebsites.net/
         run: npx playwright test
 
       # Complete SonarQube Cloud analysis
@@ -123,7 +123,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           for i in {1..30}; do
-            if curl -fsS https://${{ env.AZURE_WEBAPP_NAME }}-staging.azurewebsites.net > /dev/null; then
+                  if curl -fsS https://bp-calculator-jomzi-staging-e2hwh7g0gsb6g8dg.italynorth-01.azurewebsites.net/ > /dev/null; then
               echo "Staging website is responding."
               exit 0
             fi
