@@ -99,9 +99,11 @@ jobs:
           cat app.log
           exit 1
 
-      # Run Playwright end-to-end tests
+      # Run Playwright end-to-end tests against Azure staging.
       - name: Run Playwright E2E tests
         working-directory: E2ETests
+        env:
+          BASE_URL: https://${{ env.AZURE_WEBAPP_NAME }}-staging.azurewebsites.net
         run: npx playwright test
 
       # Complete SonarQube Cloud analysis
@@ -115,21 +117,38 @@ jobs:
       # This creates the files needed to deploy the application to Azure
       - name: Publish application
         run: dotnet publish BPCalculator/BPCalculator.csproj --configuration Release --output ${{ env.AZURE_WEBAPP_PACKAGE_PATH }} --no-build
+      
+      # Check that the staging website is responding successfully.
+      - name: Check staging website
+        if: github.event_name == 'push'
+        run: |
+          for i in {1..30}; do
+            if curl -fsS https://${{ env.AZURE_WEBAPP_NAME }}-staging.azurewebsites.net > /dev/null; then
+              echo "Staging website is responding."
+              exit 0
+            fi
+            sleep 10
+          done
 
-      # Deploy the published application to our Azure Web App
-      - name: Deploy to Azure Web App
-        # Prevent deployment during pull requests
+          echo "Staging website did not respond successfully."
+          exit 1
+
+      # Deploy the published application to the Azure staging slot first.
+      - name: Deploy to Azure Staging
         if: github.event_name == 'push'
         uses: azure/webapps-deploy@v2
         with:
-          # Identifies the Azure Web App we want to deploy to
+          # Identifies the Azure Web App.
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
 
-          # Uses the publish profile stored securely in GitHub repository secrets
-          # This allows GitHub Actions to authenticate with Azure
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          # Specifies the staging deployment slot.
+          slot-name: staging
 
-          # Tells Azure where to find the published application files
+          # Uses the staging publishing profile stored in GitHub Secrets.
+          publish-profile: ${{ secrets.AZURE_WEBAPP_STAGING_PUBLISH_PROFILE }}
+
+          # Specifies the published application files.
           package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+
 
 

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 test('calculates the correct blood pressure category', async ({ page }) => {
 
     // Open the local Blood Pressure Calculator.
-    await page.goto('http://localhost:5000');
+    await page.goto(process.env.BASE_URL ?? 'http://localhost:5000');
 
     // Enter the systolic and diastolic readings.
     await page.locator('[name="BP.Systolic"]').fill('120');
@@ -21,7 +21,7 @@ test('calculates the correct blood pressure category', async ({ page }) => {
 test('identifies low blood pressure correctly', async ({ page }) => {
 
     // Open the local Blood Pressure Calculator.
-    await page.goto('http://localhost:5000');
+    await page.goto(process.env.BASE_URL ?? 'http://localhost:5000');
 
     // Enter a low blood pressure reading.
     await page.locator('[name="BP.Systolic"]').fill('85');
