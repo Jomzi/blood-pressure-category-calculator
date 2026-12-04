@@ -92,7 +92,6 @@ jobs:
 
       # Publish the Blood Pressure Calculator application
       # This creates the files needed to deploy the application to Azure
-      # Publish the Blood Pressure Calculator application
       - name: Publish application
         run: dotnet publish BPCalculator/BPCalculator.csproj --configuration Release --output ${{ env.AZURE_WEBAPP_PACKAGE_PATH }} --no-build
 
@@ -107,7 +106,7 @@ jobs:
           package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
       
       # Check that the staging website is responding successfully.
-            - name: Check staging website
+      - name: Check staging website
         if: github.event_name == 'push'
         run: |
           for i in {1..30}; do
