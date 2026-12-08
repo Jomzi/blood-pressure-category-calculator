@@ -48,6 +48,29 @@ namespace BPCalculator.UnitTests
             Assert.AreEqual(expectedCategory, actualCategory);
         }
 
+
+        // *New feature* - Test the explanations for each category.
+        [TestMethod]
+        [DataRow(145, 90, "Both readings meet the High category threshold.")]
+        [DataRow(145, 80, "Your systolic reading meets the High category threshold.")]
+        [DataRow(120, 90, "Your diastolic reading meets the High category threshold.")]
+        [DataRow(130, 70, "Your systolic reading meets the Pre-High category threshold.")]
+        [DataRow(110, 85, "Your diastolic reading meets the Pre-High category threshold.")]
+        [DataRow(100, 70, "Your reading falls within the Ideal category range.")]
+        [DataRow(80, 50, "Your reading falls within the Low category range.")]
+        public void CategoryExplanation_ReturnsExpectedExplanation(
+            int systolic, int diastolic, string expectedExplanation)
+        {
+            var bp = new BloodPressure
+            {
+                Systolic = systolic,
+                Diastolic = diastolic
+            };
+
+            Assert.AreEqual(expectedExplanation, bp.CategoryExplanation);
+        }
+
+
         // Test that the page initialises with default readings
         [TestMethod]
         public void OnGet_InitialisesDefaultBloodPressure()
