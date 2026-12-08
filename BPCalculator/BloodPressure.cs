@@ -47,8 +47,32 @@ namespace BPCalculator
                     return BPCategory.Ideal;
                 }
 
-                return BPCategory.Low;
+                return BPCategory.Low;  
+            }
+        }
+        // *New feature-Explains why the reading receives it's category
+        public string CategoryExplanation
+        {
+            get
+            {
+                if (Category == BPCategory.High)
+                    return Systolic >= 140 && Diastolic >= 90
+                        ? "Both readings meet the High category threshold."
+                        : Systolic >= 140
+                            ? "Your systolic reading meets the High category threshold."
+                            : "Your diastolic reading meets the High category threshold.";
+
+                if (Category == BPCategory.PreHigh)
+                    return Systolic >= 120
+                        ? "Your systolic reading meets the Pre-High category threshold."
+                        : "Your diastolic reading meets the Pre-High category threshold.";
+
+                if (Category == BPCategory.Ideal)
+                    return "Your reading falls within the Ideal category range.";
+
+                return "Your reading falls within the Low category range.";
             }
         }
     }
 }
+   

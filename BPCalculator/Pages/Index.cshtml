@@ -5,36 +5,51 @@
     ViewData["Title"] = "BP Category Calculator";
 }
 
-
 <h4>BP Category Calculator</h4>
 <hr />
+
 <div class="row">
-    <div class="col-md-4">
+    <!-- Calculator on the left -->
+    <div class="col-md-5">
         <form method="post" id="form1">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <div class="form-group">
                 <label asp-for="BP.Systolic" class="control-label"></label>
-                <input asp-for="BP.Systolic" class="form-control"/>
+                <input asp-for="BP.Systolic" class="form-control" />
                 <span asp-validation-for="BP.Systolic" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="BP.Diastolic" class="control-label"></label>
                 <input asp-for="BP.Diastolic" class="form-control" />
                 <span asp-validation-for="BP.Diastolic" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <input type="submit" value="Submit" class="btn btn-default" />
             </div>
-            @if (ViewData.ModelState.IsValid)
+
+            @if (ViewContext.HttpContext.Request.Method == "POST" && ViewData.ModelState.IsValid)
             {
                 <div class="form-group">
                     @Html.DisplayFor(model => model.BP.Category, new { htmlAttributes = new { @class = "form-control" } })
+                    <p>@Model.BP.CategoryExplanation</p>
                 </div>
             }
         </form>
     </div>
+
+    <!-- Blood pressure chart on the right -->
+    <div class="col-md-7">
+        <img src="/images/BP_CHART.png"
+             alt="Blood pressure category chart"
+             class="img-fluid" />
+    </div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
