@@ -48,6 +48,7 @@ jobs:
             /k:"Jomzi_blood-pressure-category-calculator" \
             /o:"jomzi" \
             /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
             /d:sonar.host.url="https://sonarcloud.io"
 
       # Restore NuGet packages and check them for known security vulnerabilities.
@@ -59,7 +60,7 @@ jobs:
 
       # Run automated unit tests before publishing
       - name: Run unit tests
-        run: dotnet test BPCalculator.UnitTests/BPCalculator.UnitTests.csproj --configuration Release --no-build
+        run: dotnet test BPCalculator.UnitTests/BPCalculator.UnitTests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory ./TestResults -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
       
       # Run the Reqnroll BDD scenarios to verify the blood pressure calculator behaves as expected.
       - name: Run BDD tests
@@ -127,7 +128,7 @@ jobs:
           BASE_URL: https://bp-calculator-jomzi-staging-e2hwh7g0gsb6g8dg.italynorth-01.azurewebsites.net/
         run: npx playwright test
 
-      
+
 
 
 
