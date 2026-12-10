@@ -27,6 +27,13 @@ jobs:
         with:
           # Fetch full repository history for SonarQube
           fetch-depth: 0
+      
+      # Compile the Bicep infrastructure template to check for errors.
+      - name: Build Bicep infrastructure
+        run: |
+          az bicep install
+          az bicep build --file Infrastructure/main.bicep
+
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
