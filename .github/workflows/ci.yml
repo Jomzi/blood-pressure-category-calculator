@@ -56,6 +56,7 @@ jobs:
             /o:"jomzi" \
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
+            /d:sonar.coverage.exclusions="PerformanceTests/**" \
             /d:sonar.host.url="https://sonarcloud.io"
 
       # Restore NuGet packages and check them for known security vulnerabilities.
@@ -84,12 +85,12 @@ jobs:
       # Install Playwright dependencies
       - name: Install Playwright dependencies
         working-directory: E2ETests
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # Install Playwright browsers
       - name: Install Playwright browsers
         working-directory: E2ETests
-        run: npx playwright install --with-deps      
+        run: ./node_modules/.bin/playwright install --with-deps      
 
       # Complete SonarQube Cloud analysis
       - name: Analyze code with SonarCloud
@@ -133,7 +134,7 @@ jobs:
         working-directory: E2ETests
         env:
           BASE_URL: https://bp-calculator-jomzi-staging-e2hwh7g0gsb6g8dg.italynorth-01.azurewebsites.net/
-        run: npx playwright test
+        run: ./node_modules/.bin/playwright test
 
 
 

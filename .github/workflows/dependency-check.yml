@@ -20,7 +20,7 @@ jobs:
 
       # Identify known vulnerabilities in application dependencies.
       - name: Scan dependencies with OWASP
-        uses: dependency-check/Dependency-Check_Action@main
+        uses: dependency-check/Dependency-Check_Action@75ba02d6183445fe0761d26e836bde58b1560600 # v1.1.0
         with:
           project: 'Blood Pressure Category Calculator'
           path: '.'

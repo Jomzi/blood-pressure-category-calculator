@@ -17,6 +17,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "E2ETests", "E2ETests", "{21350104-4CEE-4636-B9C6-EE6B04AB508E}"
 	ProjectSection(SolutionItems) = preProject
+		E2ETests\package-lock.json = E2ETests\package-lock.json
 		E2ETests\package.json = E2ETests\package.json
 		E2ETests\playwright.config.ts = E2ETests\playwright.config.ts
 		E2ETests\tsconfig.json = E2ETests\tsconfig.json
@@ -25,6 +26,11 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5DA4894E-A674-491C-9DCD-9F6F0B6321BE}"
 	ProjectSection(SolutionItems) = preProject
 		E2ETests\tests\example.spec.ts = E2ETests\tests\example.spec.ts
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{69FFF3E8-B467-4B74-A70B-643C0AD3F9C7}"
+	ProjectSection(SolutionItems) = preProject
+		Infrastructure\main.bicep = Infrastructure\main.bicep
 	EndProjectSection
 EndProject
 Global
