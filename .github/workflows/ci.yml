@@ -107,7 +107,7 @@ jobs:
       # Deploy the published application to the Azure staging slot first.
       - name: Deploy to Azure Staging
         if: github.event_name == 'push'
-        uses: azure/webapps-deploy@v2
+        uses: azure/webapps-deploy@5cfb776471c748b351e1ebf5770e208a54ace016 # v2.2.19
         with:
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
           slot-name: staging
